@@ -8,7 +8,8 @@ import {
     Activity,
     Users,
     Clock,
-    MapPin
+    MapPin,
+    Layout
 } from 'lucide-react';
 import { Card } from "@/components/ui/card";
 import {
@@ -65,12 +66,20 @@ export default function MetroDashboard() {
             {/* 0. Page Title with Equal Spacing */}
             <div className="py-10 flex flex-col items-center gap-4">
                 <h1 className="text-xl font-bold text-center tracking-tight">Dubai Metro Dashboard</h1>
-                <button
-                    onClick={() => navigate('/live-feed')}
-                    className="px-4 py-1.5 rounded-full bg-blue-600/20 border border-blue-500/30 text-[11px] font-bold text-blue-400 hover:bg-blue-600/30 transition-all flex items-center gap-2"
-                >
-                    <Activity size={12} /> Switch to Data Live Feed
-                </button>
+                <div className="flex gap-3">
+                    <button
+                        onClick={() => navigate('/live-feed')}
+                        className="px-4 py-1.5 rounded-full bg-blue-600/20 border border-blue-500/30 text-[11px] font-bold text-blue-400 hover:bg-blue-600/30 transition-all flex items-center gap-2"
+                    >
+                        <Activity size={12} /> Switch to Data Live Feed
+                    </button>
+                    <button
+                        onClick={() => navigate('/builder')}
+                        className="px-4 py-1.5 rounded-full bg-purple-600/20 border border-purple-500/30 text-[11px] font-bold text-purple-400 hover:bg-purple-600/30 transition-all flex items-center gap-2"
+                    >
+                        <Layout size={12} /> Open Canvas Builder
+                    </button>
+                </div>
             </div>
 
             {/* 1. Filter Row */}
