@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", "Outfit", sans-serif;
+
+  --color-neon-cyan: #00f5fb;
+  --color-neon-pink: #ff5794;
+  --color-neon-blue: #3b82f6;
+
+  --color-background: #0e111d;
+  --color-card: rgba(26, 30, 46, 0.7);
+  --color-card-border: rgba(255, 255, 255, 0.05);
+
+  --radius-xl: 1.25rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans antialiased;
+    background: radial-gradient(circle at 50% -20%, #1e2643 0%, #0e111d 80%);
+  }
+}
+
+.glass-card {
+  @apply bg-card backdrop-blur-md border border-card-border shadow-xl;
+  border-radius: 1.25rem;
+}
+
+.filter-group {
+  @apply flex flex-col gap-2;
+}
+
+.filter-label {
+  @apply text-[11px] font-medium text-white/60 uppercase tracking-wider flex items-center gap-1.5;
+}
+
+.filter-input {
+  @apply bg-[#1a1e2e] border border-white/5 rounded-xl px-4 py-2 text-xs focus:ring-1 focus:ring-neon-blue/40 outline-none h-10;
+}
+
+.btn-primary {
+  @apply bg-neon-blue text-white px-6 py-2 rounded-xl text-xs font-bold hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-neon-blue/20;
+}
+
+.btn-secondary {
+  @apply border border-white/10 bg-white/5 hover:bg-white/10 text-xs text-white/80 px-6 py-2 rounded-xl transition-all;
+}
+
+.status-badge {
+  @apply px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-widest;
+}
+
+/* Custom chart styles */
+.recharts-cartesian-grid-horizontal line {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+
+.leaflet-container {
+  @apply rounded-2xl !bg-transparent;
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
