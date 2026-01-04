@@ -6,7 +6,6 @@ import {
     ChevronDown,
     TrendingDown,
     Activity,
-    Users,
     Clock,
     MapPin,
     Layout
@@ -369,7 +368,7 @@ function FilterGroup({ label, icon, children }: { label: string, icon: React.Rea
     return (
         <div className="space-y-2">
             <div className="text-[11px] font-bold text-white/60 uppercase tracking-widest flex items-center gap-1.5">
-                {label} <Info size={10} className="text-white/20 cursor-help" />
+                {icon} {label} <Info size={10} className="text-white/20 cursor-help" />
             </div>
             {children}
         </div>

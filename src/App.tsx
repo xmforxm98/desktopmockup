@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import MetroDashboard from './pages/MetroDashboard';
 import DataLiveFeed from './pages/DataLiveFeed';
